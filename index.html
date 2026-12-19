@@ -1501,15 +1501,16 @@ footer {
 
 <script>
 
+
 const monthShortNames = [
-  "Jan","Feb","Mar","Apr","May","Jun",
-  "Jul","Aug","Sep","Oct","Nov","Dec"
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 ];
 
 const monthNames = [
-  "January","February","March","April",
-  "May","June","July","August",
-  "September","October","November","December"
+  "January", "February", "March", "April",
+  "May", "June", "July", "August",
+  "September", "October", "November", "December"
 ];
 
 const yearFilter = document.getElementById("yearFilter");
@@ -1550,7 +1551,7 @@ function populateYears() {
 
 }
 
-/* CHECK PHOTO */
+/* CHECK IMAGE */
 
 function checkImage(filename) {
 
@@ -1568,36 +1569,55 @@ function checkImage(filename) {
 
 }
 
-/* FIND PHOTOS */
+/* FIND IMAGES */
 
 async function findImages(month, year) {
 
-  const extensions = ["png","jpg","jpeg","webp"];
+  const extensions = ["jpg", "jpeg", "png", "webp"];
 
-  const foundImages = [];
+  const checks = [];
 
-  for (let number = 1; number <= 30; number++) {
-
-    let found = null;
+  for (let number = 1; number <= 100; number++) {
 
     for (const extension of extensions) {
 
       const filename =
-        `image/${month}_${year}_${number}.${extension}`;
+        `./image/${month}_${year}_${number}.${extension}`;
 
-      found = await checkImage(filename);
+      checks.push({
+        number,
+        extension,
+        promise: checkImage(filename)
+      });
 
-      if (found) break;
-
-    }
-
-    if (found) {
-      foundImages.push(found);
     }
 
   }
 
-  return foundImages;
+  const results = await Promise.all(
+    checks.map(item => item.promise)
+  );
+
+  const found = [];
+
+  results.forEach((path, index) => {
+
+    if (path) {
+
+      found.push({
+        path: path,
+        number: checks[index].number
+      });
+
+    }
+
+  });
+
+  // Sort numerically: 1, 2, 3 ... 10, 11, 12
+
+  found.sort((a, b) => a.number - b.number);
+
+  return found;
 
 }
 
@@ -1616,12 +1636,13 @@ async function renderGallery() {
 
     gallery.innerHTML = `
       <div class="empty">
-        <span class="empty-icon"></span>
+        <span class="empty-icon">❤️</span>
         Please select both year and month to see your memories.
       </div>
     `;
 
-    status.textContent = "Waiting for your selection ♡";
+    status.textContent =
+      "Waiting for your selection ♡";
 
     subtitle.textContent =
       "A collection of beautiful little memories";
@@ -1631,12 +1652,18 @@ async function renderGallery() {
   }
 
   const monthIndex = Number(month);
+
   const monthShort = monthShortNames[monthIndex];
 
   status.textContent =
     "Gathering your precious memories... ✨";
 
-  const images = await findImages(monthShort,year);
+  subtitle.textContent =
+    `${monthNames[monthIndex]} ${year}`;
+
+  const images = await findImages(monthShort, year);
+
+  // Ignore old requests when user changes filters
 
   if (requestId !== currentRequest) return;
 
@@ -1647,20 +1674,20 @@ async function renderGallery() {
         <span class="empty-icon">☁️</span>
         No photos found for ${monthNames[monthIndex]} ${year}.
         <br>
-        Your memories will be waiting here when you add them.
+        Please check your GitHub image folder and filenames.
       </div>
     `;
 
-    status.textContent = "No memories found yet ♡";
-
-    subtitle.textContent =
-      `${monthNames[monthIndex]} ${year}`;
+    status.textContent =
+      "No memories found yet ♡";
 
     return;
 
   }
 
-  images.forEach((imagePath,index) => {
+  /* DISPLAY PHOTOS */
+
+  images.forEach((item, index) => {
 
     const card = document.createElement("article");
 
@@ -1675,10 +1702,10 @@ async function renderGallery() {
 
     const img = document.createElement("img");
 
-    img.src = imagePath;
+    img.src = item.path;
 
     img.alt =
-      `${monthNames[monthIndex]} ${year} photo ${index + 1}`;
+      `${monthNames[monthIndex]} ${year} photo ${item.number}`;
 
     img.loading = "lazy";
 
@@ -1689,7 +1716,7 @@ async function renderGallery() {
     const text = document.createElement("p");
 
     text.textContent =
-      `${monthNames[monthIndex]} ${year} · ${index + 1}`;
+      `${monthNames[monthIndex]} ${year} · ${item.number}`;
 
     const heart = document.createElement("span");
 
@@ -1703,14 +1730,14 @@ async function renderGallery() {
     card.appendChild(frame);
     card.appendChild(caption);
 
-    /* OPEN FULL-SCREEN PHOTO */
+    /* OPEN LIGHTBOX */
 
-    card.addEventListener("click",() => {
+    card.addEventListener("click", () => {
 
-      lightboxImage.src = imagePath;
+      lightboxImage.src = item.path;
 
       lightboxCaption.textContent =
-        `${monthNames[monthIndex]} ${year} · Memory ${index + 1}`;
+        `${monthNames[monthIndex]} ${year} · Memory ${item.number}`;
 
       lightbox.style.display = "flex";
 
@@ -1730,9 +1757,9 @@ async function renderGallery() {
 
 /* FILTER EVENTS */
 
-yearFilter.addEventListener("change",renderGallery);
+yearFilter.addEventListener("change", renderGallery);
 
-monthFilter.addEventListener("change",renderGallery);
+monthFilter.addEventListener("change", renderGallery);
 
 /* CLOSE LIGHTBOX */
 
@@ -1745,20 +1772,24 @@ function closeLightbox() {
 }
 
 document.getElementById("closeLightbox")
-  .addEventListener("click",closeLightbox);
+  .addEventListener("click", closeLightbox);
 
-lightbox.addEventListener("click",event => {
+lightbox.addEventListener("click", event => {
 
   if (event.target === lightbox) {
+
     closeLightbox();
+
   }
 
 });
 
-document.addEventListener("keydown",event => {
+document.addEventListener("keydown", event => {
 
   if (event.key === "Escape") {
+
     closeLightbox();
+
   }
 
 });
@@ -1767,37 +1798,27 @@ document.addEventListener("keydown",event => {
 
 populateYears();
 
-/* WELCOME ANIMATION TIMING */
+/* WELCOME ANIMATION */
 
-window.addEventListener("load",() => {
+window.addEventListener("load", () => {
 
   const intro =
     document.getElementById("welcomeIntro");
-
-  /*
-    Animation sequence:
-
-    0.5 sec  - Parents photo appears
-    2.1 sec  - Heart appears
-    3.2 sec  - Baby photo appears
-    4.9 sec  - Rudhvika name starts appearing
-    6.3 sec  - Princess title appears
-    7.5 sec  - Intro begins disappearing
-  */
 
   setTimeout(() => {
 
     intro.classList.add("intro-exit");
 
-  },8500);
+  }, 8500);
 
   setTimeout(() => {
 
     intro.remove();
 
-  },9900);
+  }, 9900);
 
 });
+
 
 </script>
 
