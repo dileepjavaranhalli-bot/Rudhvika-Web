@@ -1993,24 +1993,27 @@ footer {
 
 /* ROYAL CURTAINS */
 
+/* NARROW PINK SIDE CURTAINS */
+
 #welcomeIntro::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 10;
   pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      #DCA9BC 0%,
-      #F3DCE5 12%,
-      #A66C89 25%,
-      transparent 25%,
-      transparent 75%,
-      #A66C89 75%,
-      #F3DCE5 88%,
-      #DCA9BC 100%
-    );
+
+  background: linear-gradient(
+    90deg,
+    #DCA9BC 0%,
+    #F3DCE5 5%,
+    #A66C89 10%,
+    transparent 10%,
+    transparent 90%,
+    #A66C89 90%,
+    #F3DCE5 95%,
+    #DCA9BC 100%
+  );
+
   clip-path: inset(0 0 0 0);
   animation: curtainReveal 2s ease-in-out 7.4s forwards;
 }
@@ -2209,6 +2212,980 @@ footer {
   }
 }
 
+/* ==========================================
+   PRINCESS RUDHVIKA
+   COMPLETE RESPONSIVE OVERRIDE
+   MOBILE FIRST FIX
+========================================== */
+
+/* GLOBAL RESPONSIVE FIX */
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+select {
+  max-width: 100%;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.topbar {
+  width: 100%;
+  max-width: 1320px;
+  padding: 18px clamp(15px, 5vw, 65px);
+  gap: 15px;
+}
+
+.brand {
+  min-width: 0;
+  font-size: clamp(11px, 2vw, 15px);
+}
+
+.top-note {
+  text-align: right;
+  font-size: clamp(8px, 1.5vw, 12px);
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+  width: 100%;
+  max-width: 900px;
+  padding: 0 18px;
+  margin: clamp(35px, 7vw, 65px) auto 30px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 9vw, 88px);
+  overflow-wrap: anywhere;
+}
+
+.hero-description {
+  width: 100%;
+  max-width: 530px;
+  font-size: clamp(12px, 2vw, 15px);
+}
+
+/* ==========================================
+   FILTER RESPONSIVENESS
+========================================== */
+
+.filter-wrap {
+  width: 100%;
+  max-width: 730px;
+  padding: 0 16px;
+  margin: 35px auto;
+}
+
+.filter-panel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.filter-group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.filter-group select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   GALLERY
+========================================== */
+
+.gallery {
+  width: 100%;
+  max-width: 1250px;
+  padding: 0 clamp(12px, 3vw, 25px);
+  margin: 25px auto 70px;
+
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: clamp(12px, 2.5vw, 30px);
+}
+
+.photo-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-caption {
+  min-width: 0;
+  gap: 5px;
+}
+
+.photo-caption p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   GALLERY HEADING
+========================================== */
+
+.gallery-heading {
+  width: 100%;
+  max-width: 1180px;
+  padding: 0 20px;
+  gap: 12px;
+}
+
+.gallery-heading h2 {
+  font-size: clamp(21px, 4vw, 29px);
+}
+
+/* ==========================================
+   LIGHTBOX RESPONSIVE
+========================================== */
+
+#lightbox {
+  padding: 15px;
+}
+
+.lightbox-content {
+  width: 100%;
+  max-width: 100%;
+}
+
+#lightboxImage {
+  width: auto;
+  max-width: 92vw;
+  max-height: 75vh;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+}
+
+#closeLightbox {
+  top: 12px;
+  right: 20px;
+  font-size: 35px;
+}
+
+/* ==========================================
+   INTRO SCREEN RESPONSIVE REBUILD
+========================================== */
+
+#welcomeIntro {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.intro-title {
+  position: absolute;
+  top: 5%;
+  width: 100%;
+  padding: 0 12px !important;
+}
+
+.intro-title h2 {
+  font-size: clamp(23px, 5vw, 40px);
+}
+
+.parents-scene {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: min(480px, 72svh);
+  min-height: 380px;
+  margin-top: 0 !important;
+}
+
+.parents-card {
+  top: 15px;
+  width: min(230px, 65vw);
+}
+
+.parents-photo {
+  width: clamp(125px, 25vw, 205px);
+  height: clamp(125px, 25vw, 205px);
+}
+
+.parents-card h3 {
+  margin-bottom: 0 !important;
+  font-size: 11px;
+}
+
+.parents-heart {
+  top: 10%;
+  font-size: 30px;
+}
+
+/* Baby reveal positioning */
+
+.baby-surprise {
+  top: 240px;
+  left: 50%;
+  width: min(100%, 430px);
+  padding: 15px 12px 25px;
+}
+
+.baby-glow {
+  width: clamp(105px, 20vw, 155px);
+  height: clamp(105px, 20vw, 155px);
+  margin-bottom: 15px;
+}
+
+.princess-name {
+  width: 100%;
+  max-width: 100%;
+  margin: 10px 0 0 !important;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: clamp(25px, 7vw, 52px);
+  letter-spacing: clamp(0px, .5vw, 4px);
+  gap: 0;
+}
+
+.princess-name span {
+  flex-shrink: 1;
+}
+
+.princess-label {
+  margin-top: 8px;
+  font-size: clamp(13px, 3vw, 20px);
+  letter-spacing: 2px;
+}
+
+.princess-message {
+  font-size: clamp(10px, 2.5vw, 13px);
+  margin-top: 5px;
+}
+
+.princess-stars {
+  margin-top: 8px;
+}
+
+.welcome-footer {
+  bottom: 3%;
+  width: 100%;
+  padding: 0 15px;
+  font-size: clamp(9px, 2vw, 12px);
+}
+
+/* ==========================================
+   TABLET: 768px - 1024px
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+  .gallery {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    max-width: 850px;
+  }
+
+  .parents-scene {
+    height: 450px;
+  }
+
+  .baby-surprise {
+    top: 245px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE: 320px - 600px
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* Navigation */
+
+  .topbar {
+    padding: 15px;
+  }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .top-note {
+    letter-spacing: 1px;
+  }
+
+  /* Hero */
+
+  .hero {
+    margin-top: 35px;
+  }
+
+  .eyebrow {
+    padding: 8px 12px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 58px);
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    line-height: 1.8;
+  }
+
+  /* Filters */
+
+  .filter-wrap {
+    margin: 25px auto;
+    padding: 0 13px;
+  }
+
+  .filter-panel {
+    gap: 9px;
+    padding: 12px;
+    border-radius: 17px;
+  }
+
+  .filter-divider {
+    height: 42px;
+  }
+
+  .filter-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .filter-group select {
+    padding: 12px 5px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  /* Gallery */
+
+  .gallery-heading {
+    margin-top: 35px;
+    padding: 0 15px;
+  }
+
+  .gallery {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 50px;
+  }
+
+  .photo-card {
+    padding: 6px;
+    border-radius: 13px;
+  }
+
+  .photo-frame {
+    aspect-ratio: 1 / 1.2;
+    border-radius: 9px;
+  }
+
+  .photo-caption {
+    padding: 10px 3px 5px;
+  }
+
+  .photo-caption p {
+    font-size: 10px;
+  }
+
+  .photo-caption span {
+    font-size: 13px;
+  }
+
+  /* Intro */
+
+  #welcomeIntro {
+    padding: 10px;
+  }
+
+  .intro-title {
+    top: 5%;
+  }
+
+  .intro-title span {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .parents-scene {
+    height: 440px;
+    min-height: 0;
+    margin-top: 0 !important;
+  }
+
+  .parents-card {
+    top: 5px;
+    width: 190px;
+  }
+
+  .parents-photo {
+    width: 150px;
+    height: 150px;
+  }
+
+  .parents-card h3 {
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .parents-heart {
+    top: 2%;
+    font-size: 26px;
+  }
+
+  .baby-surprise {
+    top: 205px;
+    width: 100%;
+    max-width: 370px;
+    padding: 15px 10px 20px;
+  }
+
+  .baby-glow {
+    width: 115px;
+    height: 115px;
+  }
+
+  .princess-name {
+    font-size: clamp(24px, 8vw, 38px);
+    letter-spacing: 1px;
+    margin-top: 12px !important;
+  }
+
+  .princess-label {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .princess-message {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .princess-stars {
+    font-size: 17px;
+  }
+
+  .welcome-footer {
+    bottom: 3%;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  /* Lightbox */
+
+  #lightboxImage {
+    max-width: 94vw;
+    max-height: 78vh;
+  }
+
+  footer {
+    padding: 30px 15px;
+    line-height: 1.8;
+  }
+
+}
+
+/* ==========================================
+   SMALL MOBILE: 320px - 380px
+========================================== */
+
+@media (max-width: 380px) {
+
+  .topbar {
+    padding: 12px;
+  }
+
+  .brand {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .top-note {
+    font-size: 8px;
+  }
+
+  .gallery {
+    gap: 9px;
+    padding: 0 9px;
+  }
+
+  .photo-card {
+    padding: 5px;
+  }
+
+  .photo-caption p {
+    font-size: 9px;
+  }
+
+  .filter-panel {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .filter-group select {
+    font-size: 10px;
+    padding: 11px 3px;
+  }
+
+  .parents-photo {
+    width: 130px;
+    height: 130px;
+  }
+
+  .baby-surprise {
+    top: 195px;
+  }
+
+  .princess-name {
+    font-size: 25px;
+    letter-spacing: 0;
+  }
+
+  .princess-label {
+    font-size: 13px;
+  }
+
+}
+
+/* ==========================================
+   SHORT MOBILE SCREENS
+========================================== */
+
+@media (max-height: 700px) and (max-width: 600px) {
+
+  .intro-title {
+    top: 3%;
+  }
+
+  .intro-title h2 {
+    margin-top: 7px;
+  }
+
+  .parents-scene {
+    transform: scale(.85);
+    transform-origin: center center;
+  }
+
+  .welcome-footer {
+    bottom: 1%;
+  }
+
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+}
+
+
+/* ==================================
+   RESPONSIVE ROYAL INTRO
+================================== */
+
+.royal-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 30px 20px;
+  background:
+    radial-gradient(circle at 50% 40%, #fff, transparent 40%),
+    linear-gradient(135deg, #fff8f0, #f5e3ed, #e8ddf4);
+}
+
+.royal-heading {
+  text-align: center;
+  margin-bottom: 45px;
+  animation: royalFade 1.2s ease both;
+}
+
+.royal-heading span {
+  color: #A66C89;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.royal-heading h2 {
+  font-family: "Playfair Display", serif;
+  color: #805C73;
+  font-size: clamp(25px, 4vw, 42px);
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.royal-family {
+  width: 100%;
+  max-width: 950px;
+  display: grid;
+  grid-template-columns: 1fr 90px 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.royal-person {
+  text-align: center;
+  min-width: 0;
+}
+
+.parents-person {
+  animation: royalLeft 1.4s ease .4s both;
+}
+
+.baby-person {
+  animation: royalRight 1.4s ease 2s both;
+}
+
+.royal-photo {
+  width: clamp(150px, 24vw, 250px);
+  aspect-ratio: 1;
+  margin: auto;
+  padding: 9px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg, #fff, #E8C5D7, #C9A66B, #fff
+  );
+  box-shadow:
+    0 0 0 8px rgba(255,255,255,.7),
+    0 15px 55px rgba(166,108,137,.3);
+  animation: royalFloat 4s ease-in-out infinite;
+}
+
+.royal-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+}
+
+.royal-person h3 {
+  font-family: "Playfair Display", serif;
+  color: #805C73;
+  font-size: clamp(15px, 2.5vw, 24px);
+  letter-spacing: 2px;
+  margin-top: 22px;
+}
+
+.royal-person p {
+  font-family: "Playfair Display", serif;
+  color: #A7839A;
+  font-size: 14px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.royal-connection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: #C18BA5;
+  font-size: 32px;
+  animation: heartGlow 2s ease-in-out infinite;
+}
+
+.royal-line {
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(
+    transparent, #D9A9BD, #C9A66B, transparent
+  );
+}
+
+.baby-photo {
+  box-shadow:
+    0 0 0 9px rgba(255,255,255,.7),
+    0 0 35px #E8C5D7,
+    0 0 80px rgba(193,139,165,.5);
+}
+
+.baby-person h3 {
+  font-size: clamp(26px, 5vw, 48px);
+  color: #A45E82;
+  letter-spacing: 4px;
+  animation: nameGlow 3s ease-in-out infinite;
+}
+
+.royal-label {
+  margin-top: 12px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(14px, 2.5vw, 20px);
+  font-style: italic;
+  color: #B38A50;
+}
+
+.royal-stars {
+  color: #C9A66B;
+  margin-top: 18px;
+  letter-spacing: 7px;
+  animation: heartGlow 2s infinite;
+}
+
+.royal-footer {
+  position: absolute;
+  bottom: 6%;
+  color: #A7839A;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 0 15px;
+  animation: royalFade 2s ease 2s both;
+}
+
+/* PARTICLES */
+
+.royal-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.royal-particles span {
+  position: absolute;
+  bottom: -40px;
+  color: #C18BA5;
+  animation: particleFloat 10s linear infinite;
+}
+
+.royal-particles span:nth-child(1) { left: 8%; }
+.royal-particles span:nth-child(2) { left: 22%; animation-delay: 2s; }
+.royal-particles span:nth-child(3) { left: 38%; animation-delay: 4s; }
+.royal-particles span:nth-child(4) { left: 55%; animation-delay: 1s; }
+.royal-particles span:nth-child(5) { left: 70%; animation-delay: 3s; }
+.royal-particles span:nth-child(6) { left: 85%; animation-delay: 5s; }
+.royal-particles span:nth-child(7) { left: 95%; animation-delay: 2s; }
+.royal-particles span:nth-child(8) { left: 45%; animation-delay: 6s; }
+
+/* ANIMATIONS */
+
+@keyframes royalFade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes royalLeft {
+  from { opacity: 0; transform: translateX(-70px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes royalRight {
+  from { opacity: 0; transform: translateX(70px) scale(.8); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes royalFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes heartGlow {
+  0%, 100% { opacity: .55; transform: scale(.95); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes nameGlow {
+  0%, 100% { text-shadow: 0 0 5px #E8C5D7; }
+  50% { text-shadow: 0 0 25px #D9A9BD; }
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .7; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+  .royal-family {
+    grid-template-columns: 1fr 55px 1fr;
+    gap: 10px;
+  }
+
+  .royal-photo {
+    width: clamp(125px, 24vw, 190px);
+  }
+
+  .royal-heading {
+    margin-bottom: 35px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .royal-intro {
+    justify-content: flex-start;
+    padding: 7vh 15px 55px;
+    overflow-y: auto;
+  }
+
+  .royal-heading {
+    margin-bottom: 35px;
+  }
+
+  .royal-heading span {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .royal-family {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .royal-photo {
+    width: clamp(115px, 35vw, 155px);
+    padding: 6px;
+  }
+
+  .royal-person h3 {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .royal-person p {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .royal-connection {
+    flex-direction: row;
+    gap: 12px;
+    font-size: 23px;
+  }
+
+  .royal-line {
+    width: 65px;
+    height: 2px;
+  }
+
+  .baby-person h3 {
+    font-size: clamp(28px, 9vw, 40px);
+    margin-top: 12px;
+  }
+
+  .royal-label {
+    font-size: 15px;
+    margin-top: 7px;
+  }
+
+  .royal-stars {
+    margin-top: 9px;
+    font-size: 16px;
+  }
+
+  .royal-footer {
+    position: relative;
+    bottom: auto;
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+  .royal-intro {
+    padding-top: 5vh;
+  }
+
+  .royal-heading {
+    margin-bottom: 22px;
+  }
+
+  .royal-family {
+    gap: 10px;
+  }
+
+  .royal-photo {
+    width: 112px;
+  }
+
+  .royal-footer {
+    margin-top: 20px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-intro *,
+  .royal-intro *::before {
+    animation: none !important;
+  }
+}
+
+/* INTRO EXIT */
+
+# 【REMOVED】 {
+  display: none;
+}
+
+
 
 </style>
 </head>
@@ -2235,90 +3212,71 @@ footer {
      WELCOME INTRO
 ================================== -->
 
-<div id="welcomeIntro">
-	<div class="petal-field" aria-hidden="true">
-  <span>🌸</span>
-  <span>✿</span>
-  <span>♡</span>
-  <span>🌷</span>
-  <span>✧</span>
-  <span>🌸</span>
-  <span>♡</span>
-  <span>✿</span>
-</div>
 
-  <div class="floating-hearts">
-    <span>♡</span>
-    <span>✦</span>
-    <span>♡</span>
-    <span>✧</span>
+<div id="welcomeIntro" class="royal-intro">
+
+  <div class="royal-particles" aria-hidden="true">
+    <span>✦</span><span>♡</span><span>✧</span>
+    <span>🌸</span><span>✨</span><span>✦</span>
+    <span>♡</span><span>✿</span>
   </div>
 
-  <div class="intro-title" style="padding-bottom:100px">
+  <div class="royal-heading">
     <span>✧ OUR BEAUTIFUL LOVE STORY ✧</span>
     <h2>Made with love...</h2>
   </div>
 
-  <div class="parents-scene" style="margin-top:10%">
+  <div class="royal-family">
 
-    <!-- BOTH PARENTS IN ONE PHOTO -->
+    <!-- PARENTS -->
 
-    <div class="parents-card" style="Padding:10px">
-
-      <div class="parents-photo">
+    <div class="royal-person parents-person">
+      <div class="royal-photo">
         <img src="./image/Main/Amma_Appa.png"
-             alt="Mother Bindhu and Father Dileep">
+             alt="Bindhu and Dileep">
       </div>
 
-      <h3 style="margin-bottom:400px">BINDHU & DILEEP</h3>
-
+      <h3>BINDHU & DILEEP</h3>
+      <p>Where our love story began...</p>
     </div>
 
-    <div class="parents-heart">💗</div>
+    <!-- CENTER HEART -->
 
-    <!-- BABY REVEAL -->
+    <div class="royal-connection">
+      <span>♡</span>
+      <div class="royal-line"></div>
+      <span>✦</span>
+    </div>
 
-    <div class="baby-surprise">
+    <!-- BABY -->
 
-      <div class="baby-glow">
-       <img src="./image/Main/Rudhvika.png"
-     alt="Princess Rudhvika">
+    <div class="royal-person baby-person">
+
+      <div class="royal-photo baby-photo">
+        <img src="./image/Main/Rudhvika.png"
+             alt="Princess Rudhvika">
       </div>
 
-      <!-- ANIMATED BABY NAME -->
+      <h3>RUDHVIKA</h3>
 
-      <h1 class="princess-name" aria-label="Rudhvika" style="margin-top:80px">
-        <span style="--i:0">R</span>
-        <span style="--i:1">U</span>
-        <span style="--i:2">D</span>
-        <span style="--i:3">H</span>
-        <span style="--i:4">V</span>
-        <span style="--i:5">I</span>
-        <span style="--i:6">K</span>
-        <span style="--i:7">A</span>
-      </h1>
-
-      <div class="princess-label" style="padding-top:10px;padding-bottom:10px;">
+      <div class="royal-label">
         ♕ Our Little Princess ♕
       </div>
 
-      <p class="princess-message" style="padding-top:10px;padding-bottom:10px;">
-        A tiny miracle, a lifetime of happiness ❤️
-      </p>
+      <p>A tiny miracle, a lifetime of happiness ❤️</p>
 
-      <span class="princess-stars">
-        ✦ ✧ ♡ ✧ ✦
-      </span>
+      <div class="royal-stars">✦ ✧ ♡ ✧ ✦</div>
 
     </div>
 
   </div>
 
-  <div class="welcome-footer">
+  <div class="royal-footer">
     A new little chapter of love begins...
   </div>
 
 </div>
+
 
 <!-- BACKGROUND -->
 
@@ -2924,7 +3882,17 @@ function createRoyalSparkles() {
 // Trigger when the princess photo appears
 
 window.addEventListener("load", () => {
-  setTimeout(createRoyalSparkles, 4500);
+
+  const intro = document.getElementById("welcomeIntro");
+
+  setTimeout(() => {
+    intro.classList.add("intro-exit");
+  }, 8500);
+
+  setTimeout(() => {
+    intro.remove();
+  }, 10000);
+
 });
 </script>
 
