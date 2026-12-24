@@ -3516,13 +3516,14 @@ let currentRequest = 0;
 function populateYears() {
 
   const currentYear = new Date().getFullYear();
+  const startYear = 2026;
 
   yearFilter.innerHTML =
     '<option value="">All Years</option>';
 
   for (
     let year = currentYear + 5;
-    year >= currentYear - 5;
+    year >= startYear;
     year--
   ) {
 
@@ -3534,6 +3535,9 @@ function populateYears() {
     yearFilter.appendChild(option);
 
   }
+
+  // Default year: 2026
+  yearFilter.value = "2026";
 
 }
 
@@ -3817,6 +3821,13 @@ document.addEventListener("keydown", event => {
 /* INITIALIZE */
 
 populateYears();
+yearFilter.value = "2026";
+
+// Default month: December
+monthFilter.value = "11";
+
+// Automatically load December 2026 photos
+renderGallery();
 
 /* WELCOME ANIMATION */
 
