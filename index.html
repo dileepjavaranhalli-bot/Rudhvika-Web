@@ -1237,6 +1237,205 @@ footer {
   }
 }
 
+/* =====================================
+   PRINCESS RUDHVIKA MEMORY LOADER
+===================================== */
+
+.memory-loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+
+  background:
+    radial-gradient(circle at 20% 20%, #FFFFFF, transparent 45%),
+    radial-gradient(circle at 80% 80%, #E8DDF4, transparent 45%),
+    linear-gradient(145deg, #FFF8F0, #F9EAF1);
+
+  backdrop-filter: blur(15px);
+}
+
+.memory-loader.active {
+  display: flex;
+  animation: loaderFadeIn .5s ease both;
+}
+
+.loader-content {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 20px;
+  animation: loaderContentEnter .8s ease both;
+}
+
+.loader-orbit {
+  width: 145px;
+  height: 145px;
+  margin: 0 auto 30px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(193, 139, 165, .25);
+  border-radius: 50%;
+  animation: orbitRotate 12s linear infinite;
+  box-shadow:
+    0 0 30px rgba(220, 169, 188, .2),
+    inset 0 0 25px rgba(232, 221, 244, .4);
+}
+
+.loader-heart {
+  font-size: 75px;
+  color: #C18BA5;
+  animation: heartBeat 1.3s ease-in-out infinite;
+  text-shadow: 0 5px 25px rgba(193, 139, 165, .4);
+}
+
+.orbit-star {
+  position: absolute;
+  color: #C9A66B;
+  font-size: 23px;
+  animation: starTwinkle 1.5s ease-in-out infinite;
+}
+
+.star-one { top: -12px; left: 55px; }
+.star-two { right: -12px; top: 55px; animation-delay: .3s; }
+.star-three { bottom: -12px; left: 55px; animation-delay: .6s; }
+.star-four { left: -12px; top: 55px; animation-delay: .9s; }
+
+.loader-content h3 {
+  font-family: "Playfair Display", serif;
+  color: #805C73;
+  font-size: 27px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.loader-description {
+  color: #A7839A;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.loader-progress {
+  height: 6px;
+  max-width: 230px;
+  margin: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #EAD8E2;
+}
+
+.loader-progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #D9C9ED,
+    #C18BA5,
+    #C9A66B
+  );
+  animation: progressMove 1.5s ease-in-out infinite;
+}
+
+.loader-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.loader-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C18BA5;
+  animation: dotBounce .8s ease-in-out infinite;
+}
+
+.loader-dots span:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.loader-dots span:nth-child(3) {
+  animation-delay: .3s;
+}
+
+.loader-footer {
+  margin-top: 28px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 12px;
+  color: #B18CA5;
+  line-height: 1.8;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes orbitRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: .35;
+    transform: scale(.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes progressMove {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(350%); }
+}
+
+@keyframes dotBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .4;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+@keyframes loaderFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes loaderContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-loader *,
+  .memory-loader *::before {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
 </style>
 </head>
 
@@ -1460,6 +1659,43 @@ footer {
 
 </main>
 
+
+<!-- BEAUTIFUL PLEASE WAIT LOADER -->
+<div id="memoryLoader" class="memory-loader">
+  <div class="loader-content">
+
+    <div class="loader-orbit">
+      <div class="loader-heart">♡</div>
+      <span class="orbit-star star-one">✦</span>
+      <span class="orbit-star star-two">✧</span>
+      <span class="orbit-star star-three">✦</span>
+      <span class="orbit-star star-four">♡</span>
+    </div>
+
+    <h3>Gathering Your Memories</h3>
+
+    <p class="loader-description">
+      Collecting little moments filled with love...
+    </p>
+
+    <div class="loader-progress">
+      <span></span>
+    </div>
+
+    <div class="loader-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <p class="loader-footer">
+      ✧ Every picture holds a little piece of happiness ✧
+    </p>
+
+  </div>
+</div>
+
+
 <!-- LIGHTBOX -->
 
 <div id="lightbox">
@@ -1519,6 +1755,7 @@ const monthFilter = document.getElementById("monthFilter");
 const gallery = document.getElementById("gallery");
 const status = document.getElementById("status");
 const subtitle = document.getElementById("gallerySubtitle");
+const memoryLoader = document.getElementById("memoryLoader");
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
@@ -1624,6 +1861,11 @@ async function findImages(month, year) {
 
 /* RENDER GALLERY */
 
+
+/* =====================================
+   RENDER GALLERY WITH LOADER
+===================================== */
+
 async function renderGallery() {
 
   const requestId = ++currentRequest;
@@ -1642,14 +1884,14 @@ async function renderGallery() {
       </div>
     `;
 
-    status.textContent =
-      "Waiting for your selection ♡";
+    status.textContent = "Waiting for your selection ♡";
 
     subtitle.textContent =
       "A collection of beautiful little memories";
 
-    return;
+    memoryLoader.classList.remove("active");
 
+    return;
   }
 
   const monthIndex = Number(month);
@@ -1662,99 +1904,128 @@ async function renderGallery() {
   subtitle.textContent =
     `${monthNames[monthIndex]} ${year}`;
 
-  const images = await findImages(monthShort, year);
+  memoryLoader.classList.add("active");
 
-  // Ignore old requests when user changes filters
+  try {
 
-  if (requestId !== currentRequest) return;
+    const images = await findImages(monthShort, year);
 
-  if (images.length === 0) {
+    // Ignore old requests
+    if (requestId !== currentRequest) return;
+
+    if (images.length === 0) {
+
+      gallery.innerHTML = `
+        <div class="empty">
+          <span class="empty-icon">☁️</span>
+          No photos found for ${monthNames[monthIndex]} ${year}.
+          <br>
+          Please check your GitHub image folder and filenames.
+        </div>
+      `;
+
+      status.textContent = "No memories found yet ♡";
+
+      return;
+    }
+
+    /* DISPLAY PHOTOS */
+
+    images.forEach((item, index) => {
+
+      const card = document.createElement("article");
+
+      card.className = "photo-card";
+
+      card.style.animationDelay =
+        `${index * 0.12}s`;
+
+      const frame = document.createElement("div");
+
+      frame.className = "photo-frame";
+
+      const img = document.createElement("img");
+
+      img.src = item.path;
+
+      img.alt =
+        `${monthNames[monthIndex]} ${year} photo ${item.number}`;
+
+      img.loading = "lazy";
+
+      const caption = document.createElement("div");
+
+      caption.className = "photo-caption";
+
+      const text = document.createElement("p");
+
+      text.textContent =
+        `${monthNames[monthIndex]} ${year} · ${item.number}`;
+
+      const heart = document.createElement("span");
+
+      heart.textContent = "♡";
+
+      frame.appendChild(img);
+
+      caption.appendChild(text);
+      caption.appendChild(heart);
+
+      card.appendChild(frame);
+      card.appendChild(caption);
+
+      /* OPEN LIGHTBOX */
+
+      card.addEventListener("click", () => {
+
+        lightboxImage.src = item.path;
+
+        lightboxCaption.textContent =
+          `${monthNames[monthIndex]} ${year} · Memory ${item.number}`;
+
+        lightbox.style.display = "flex";
+
+      });
+
+      gallery.appendChild(card);
+
+    });
+
+    status.textContent =
+      `${images.length} precious memories discovered ♡`;
+
+    subtitle.textContent =
+      `${monthNames[monthIndex]} ${year} · A little collection of love`;
+
+  } catch (error) {
+
+    if (requestId !== currentRequest) return;
+
+    console.error("Gallery loading error:", error);
 
     gallery.innerHTML = `
       <div class="empty">
-        <span class="empty-icon">☁️</span>
-        No photos found for ${monthNames[monthIndex]} ${year}.
+        <span class="empty-icon">🌸</span>
+        Something went wrong while gathering your memories.
         <br>
-        Please check your GitHub image folder and filenames.
+        Please try again.
       </div>
     `;
 
     status.textContent =
-      "No memories found yet ♡";
+      "Unable to gather memories. Please try again ♡";
 
-    return;
+  } finally {
+
+    // Always hide loader after the current search
+    if (requestId === currentRequest) {
+      memoryLoader.classList.remove("active");
+    }
 
   }
 
-  /* DISPLAY PHOTOS */
-
-  images.forEach((item, index) => {
-
-    const card = document.createElement("article");
-
-    card.className = "photo-card";
-
-    card.style.animationDelay =
-      `${index * 0.12}s`;
-
-    const frame = document.createElement("div");
-
-    frame.className = "photo-frame";
-
-    const img = document.createElement("img");
-
-    img.src = item.path;
-
-    img.alt =
-      `${monthNames[monthIndex]} ${year} photo ${item.number}`;
-
-    img.loading = "lazy";
-
-    const caption = document.createElement("div");
-
-    caption.className = "photo-caption";
-
-    const text = document.createElement("p");
-
-    text.textContent =
-      `${monthNames[monthIndex]} ${year} · ${item.number}`;
-
-    const heart = document.createElement("span");
-
-    heart.textContent = "♡";
-
-    frame.appendChild(img);
-
-    caption.appendChild(text);
-    caption.appendChild(heart);
-
-    card.appendChild(frame);
-    card.appendChild(caption);
-
-    /* OPEN LIGHTBOX */
-
-    card.addEventListener("click", () => {
-
-      lightboxImage.src = item.path;
-
-      lightboxCaption.textContent =
-        `${monthNames[monthIndex]} ${year} · Memory ${item.number}`;
-
-      lightbox.style.display = "flex";
-
-    });
-
-    gallery.appendChild(card);
-
-  });
-
-  status.textContent =
-    `${images.length} precious memories discovered ♡`;
-
-  subtitle.textContent =
-    `${monthNames[monthIndex]} ${year} · A little collection of love`;
-
 }
+
 
 /* FILTER EVENTS */
 
